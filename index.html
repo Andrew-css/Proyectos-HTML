@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home - Proyectos</title>
+</head>
+
+<body>
+  <div class="nav">
+    <p>Andrés David Salgado Cala - ADSO</p>
+  </div>
+
+  <div class="h1">
+    <h1>Proyectos de HTML 5</h1>
+  </div>
+
+  <div class="contproy">
+    <!-- Usamos una clase común "proyecto" para simplificar -->
+    <div class="proyecto">
+      <a href="Primera.html" class="text">Página ¿Quién Soy?
+        <div class="img1">
+          <img src="./Imágenes/Primera.png" alt="Página ¿Quién Soy?">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Segunda.html" class="text">Hoja de Vida
+        <div class="img1">
+          <img src="./Imágenes/Segunda.png" alt="Hoja de Vida">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Tercera.html" class="text">Perfil
+        <div class="img1">
+          <img src="./Imágenes/Tercera.png" alt="Perfil">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Cuarta.html" class="text">Calendario
+        <div class="img1">
+          <img src="./Imágenes/Cuarta.png" alt="Calendario">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Quinta.html" class="text">Factura
+        <div class="img1">
+          <img src="./Imágenes/Quinta.png" alt="Factura">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Sexta.html" class="text">Calculadora
+        <div class="img1">
+          <img src="./Imágenes/Sexta.png" alt="Calculadora">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Septima.html" class="text">Semáforo Automático
+        <div class="img1">
+          <img src="./Imágenes/Septima.png" alt="Semáforo Automático">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Octava.html" class="text">Semáforo Manual
+        <div class="img1">
+          <img src="./Imágenes/Octava.png" alt="Semáforo Manual">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Novena.html" class="text">Galería
+        <div class="img1">
+          <img src="./Imágenes/Novena.png" alt="Galería">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Decima.html" class="text">Tabla de Registros
+        <div class="img1">
+          <img src="./Imágenes/Decima.png" alt="Tabla de Registros">
+        </div>
+      </a>
+    </div>
+
+    <div class="proyecto">
+      <a href="Undecima.html" class="text">Veterinaria
+        <div class="img1">
+          <img src="./Imágenes/Undecima.png" alt="Veterinaria">
+        </div>
+      </a>
+    </div>
+
+  </div>
+</body>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-image: linear-gradient(to right, rgb(234, 246, 70), rgb(50, 246, 230) 90%);
+    padding-top: 80px;
+    /* espacio para la barra fija */
+    color: #333;
+  }
+
+  .nav {
+    background-color: #c73c3c;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .h1 {
+    text-align: center;
+    margin: 20px 0 40px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    color: #222;
+  }
+
+  .contproy {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+    padding: 0 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .proyecto {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 15px;
+  }
+
+  .proyecto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .text {
+    display: block;
+    text-decoration: none;
+    color: #222;
+    font-weight: bold;
+    font-size: 2rem;
+    padding: 16px 12px 12px;
+    text-align: center;
+  }
+
+  .img1 {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .img1 img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* Ajustes para pantallas pequeñas */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.2rem;
+    }
+
+    .text {
+      font-size: 1.25rem;
+      padding: 14px 10px 10px;
+    }
+
+    .img1 {
+      height: 150px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    .text {
+      font-size: 1.1rem;
+    }
+
+    .img1 {
+      height: 130px;
+    }
+
+    .nav {
+      font-size: 1rem;
+      padding: 10px 0;
+    }
+  }
+</style>
+
+</html>

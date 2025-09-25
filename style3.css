@@ -1,0 +1,86 @@
+body{
+    margin:0;
+}
+
+
+button{
+    background-color: orangered;
+    font-size: 30px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    color: white;
+    border: 3px black solid;
+    margin-top: 25px;
+    margin-left: 25px;
+
+    }
+
+.contenedor-total{
+    border: 3px solid #000000;
+    width: 60%;
+    text-align: center;
+    position: relative;
+    top: 20%;
+    left: 23%;
+    box-shadow: 30px 30px 20px rgba(174,174,174);
+}
+.Imagenes{
+    height: 400px;
+    width: 100%;
+}
+#I1{
+    margin: 0;
+    position: relative;
+    width: 100%; 
+    height: 70%;
+}
+#I2{
+    margin: 0;
+    position: relative;
+    bottom: 130px;
+    border: 3px solid #000000;
+    border-radius: 50%; 
+    border: 10px solid #ffffff;
+    height: 50%;
+    width: 25%;
+}
+#I3{
+    height: 30px;
+    width: 30px;
+    position: absolute;
+    right: 2%;
+}
+h2{
+    position: relative;
+    bottom: 30px;
+}
+p{
+    position: relative;
+    bottom: 30px;
+}
+/* --- Media query: botón arriba del contenedor en pantallas pequeñas --- */
+@media screen and (max-width: 768px) {
+  /* El botón queda en el flujo normal, centrado */
+  #ini {
+    display: block;
+    position: relative; /* para que esté en flujo y no fijo */
+    left: 0;
+    top: 0;
+    margin: 12px auto;
+    z-index: 10;        /* asegura que quede visible sobre imágenes si hace falta */
+    /* ajustes de tamaño opcionales para mejor apariencia en móvil */
+    font-size: 20px;
+    padding: 8px 12px;
+  }
+
+  /* Anulamos los offsets que desplazaban el contenedor para que fluya debajo del botón */
+  .contenedor-total {
+    top: 0;
+    left: 0;
+    margin-left: auto;
+    margin-right: auto;
+    /* mantengo width: 50% tal como lo tienes fuera de la media query;
+       si quieres que ocupe más en móviles cambia a width: 90% aquí */
+  }
+}

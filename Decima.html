@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <title>Tabla</title>
+</head>
+
+<body>
+    <a href="index.html">
+        <button id="ini">Regresar</button>
+    </a>
+    <h1 style="margin: 20px 0px;text-align: center;">Datos personales</h1>
+    <div>
+        <button onclick="crear()" style="margin: 20px 0px;" data-bs-toggle="modal" data-bs-target="#exampleModal">Nuevo
+            Usuario</button>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Edad</th>
+                <th>Telefono</th>
+                <th>Opciones</th>
+            </thead>
+            <tbody id="cuerpo">
+
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Nuevo registro</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="">Id</label><input type="text" id="id" disabled>
+                    <label for="">Nombre</label><input type="text" id="nombre">
+                    <h6 id="Alerta1"></h6>
+                    <label for="">Apellido</label><input type="text" id="apellido">
+                    <h6 id="Alerta2"></h6>
+                    <label for="">Edad</label><input type="number" id="edad">
+                    <h6 id="Alerta3"></h6>
+                    <label for="">Telefono</label><input type="number" id="telefono">
+                    <h6 id="Alerta4"></h6>
+                    <h5 id="TB"></h5>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button onclick="guardar()" type="button" class="btn btn-primary" id="bo">Guardar cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let c = 0
+        let data = [
+            {
+                id: c = c + 1,
+                nombre: "Lucas Albeiro",
+                apellido: "Ramirez Mutis",
+                edad: 12,
+                telefono: 12345689,
+
+            },
+            {
+                id: c = c + 1,
+                nombre: "Luis",
+                apellido: "Guti",
+                edad: 13,
+                telefono: 123456890,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Francisco",
+                apellido: "Moreno",
+                edad: 14,
+                telefono: 123455555,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Ernesto",
+                apellido: "Martinez",
+                edad: 15,
+                telefono: 123444444,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Fidel",
+                apellido: "Uribe",
+                edad: 16,
+                telefono: 1233333333,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Romeo",
+                apellido: "Castro",
+                edad: 17,
+                telefono: 122222222,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Lucia",
+                apellido: "Alvarez",
+                edad: 18,
+                telefono: 12345689,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Romeo",
+                apellido: "Castro",
+                edad: 17,
+                telefono: 122222222,
+            },
+            {
+                id: c = c + 1,
+                nombre: "Fidel",
+                apellido: "Uribe",
+                edad: 16,
+                telefono: 1233333333,
+            },
+
+        ]
+
+        let bd = null
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            pintar()
+        })
+
+        function pintar() {
+            /* let fragment = "";
+            data.forEach((d,i)=>{
+                fragment+=`
+            <tr>
+                <td>${d.id}</td>
+                <td>${d.nombre}</td>
+                <td>${d.apellido}</td>
+                <td>${d.edad}</td>
+                <td>${d.telefono}</td>
+                <td>
+                    <button data-bs-toggle=modal data-bs-target=#exampleModal onclick=editar(${JSON.stringify(d)})>📝</button>
+                    <button onclick=eliminar(${i})>❌</button>
+                </td>
+            </tr>
+                `
+                
+            })  
+
+            document.getElementById("cuerpo").innerHTML=fragment */
+
+            console.log(data);
+            let fragment = document.createDocumentFragment();
+            data.forEach((d, i) => {
+                let tr = document.createElement("tr")
+                let td1 = document.createElement("td")
+                let td2 = document.createElement("td")
+                let td3 = document.createElement("td")
+                let td4 = document.createElement("td")
+                let td5 = document.createElement("td")
+                let td6 = document.createElement("td")
+                let editarbtn = document.createElement("button")
+                editarbtn.textContent = "📝"
+                editarbtn.setAttribute("data-bs-toggle", "modal")
+                editarbtn.setAttribute("backgroundColor", "blue")
+                editarbtn.setAttribute("data-bs-target", "#exampleModal")
+                editarbtn.addEventListener("click", () => {
+                    editar(d)
+                })
+                let eliminarbtn = document.createElement("button")
+                eliminarbtn.textContent = "❌"
+                eliminarbtn.addEventListener("click", () => {
+                    eliminar(i)
+                })
+                td1.textContent = d.id
+                td2.textContent = d.nombre
+                td3.textContent = d.apellido
+                td4.textContent = d.edad
+                td5.textContent = d.telefono
+                td6.appendChild(editarbtn)
+                td6.appendChild(eliminarbtn)
+                tr.appendChild(td1)
+                tr.appendChild(td2)
+                tr.appendChild(td3)
+                tr.appendChild(td4)
+                tr.appendChild(td5)
+                tr.appendChild(td6)
+                fragment.appendChild(tr)
+
+            })
+            document.getElementById("cuerpo").appendChild(fragment)
+
+        }
+        let validacion = false
+        function validar() {
+            validacion = true;
+
+            if (document.getElementById("nombre").value.trim() === "") {
+                Alerta1.innerHTML = "Por favor digite un nombre";
+                validacion = false;
+            } else {
+                Alerta1.innerHTML = "";
+            }
+
+            if (document.getElementById("apellido").value.trim() === "") {
+                Alerta2.innerHTML = "Por favor digite sus apellidos";
+                validacion = false;
+            } else {
+                Alerta2.innerHTML = "";
+            }
+
+            if (document.getElementById("edad").value.trim() === "") {
+                Alerta3.innerHTML = "Por favor digite su edad";
+                validacion = false;
+            }
+            else {
+                Alerta3.innerHTML = "";
+            }
+
+            if (document.getElementById("telefono").value.trim() === "") {
+                Alerta4.innerHTML = "Por favor digite un teléfono";
+                validacion = false;
+            } else if (document.getElementById("telefono").value.length < 10 || document.getElementById("telefono").value.length > 10) {
+                Alerta4.innerHTML = "El número de teléfono debe tener exactamente 10 caracteres";
+                validacion = false;
+            } else {
+                Alerta4.innerHTML = "";
+            }
+
+            setTimeout(function () {
+                Alerta1.innerHTML = "";
+                Alerta2.innerHTML = "";
+                Alerta3.innerHTML = "";
+                Alerta4.innerHTML = "";
+                TB.innerHTML = "";
+            }, 2000);
+
+            return validacion;
+        }
+
+        let id = null
+        function editar(r) {
+            bd = 1
+            console.log(r);
+            id = r.id
+            document.getElementById("id").value = r.id
+            document.getElementById("nombre").value = r.nombre
+            document.getElementById("apellido").value = r.apellido
+            document.getElementById("edad").value = r.edad
+            document.getElementById("telefono").value = r.telefono
+        }
+
+        function obtenerSiguienteId() {
+            const ids = data.map(item => item.id);
+            let id = 1;
+            while (ids.includes(id)) {
+                id++;
+            }
+            return id;
+        }
+
+        function crear() {
+            bd = 0;
+            document.getElementById("id").value = "";
+            limpiar();
+        }
+
+        function guardar() {
+            if (validar()) {
+                if (bd == 1) {
+                    // editar
+                    data.forEach(e => {
+                        if (e.id == id) {
+                            e.nombre = document.getElementById("nombre").value;
+                            e.apellido = document.getElementById("apellido").value;
+                            e.edad = document.getElementById("edad").value;
+                            e.telefono = document.getElementById("telefono").value;
+                        }
+                    });
+                } else {
+                    // crear
+                    const nuevoId = obtenerSiguienteId();
+                    data.push({
+                        id: nuevoId,
+                        nombre: document.getElementById("nombre").value,
+                        apellido: document.getElementById("apellido").value,
+                        edad: document.getElementById("edad").value,
+                        telefono: document.getElementById("telefono").value
+                    });
+                }
+
+                TB.innerHTML = "Exitoso";
+                setTimeout(() => {
+                    limpiar();
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('exampleModal'));
+                    modal?.hide();
+                }, 2000);
+
+                document.getElementById("cuerpo").innerHTML = "";
+                pintar();
+            }
+        }
+
+        function eliminar(i) {
+            data.splice(i, 1);
+            document.getElementById("cuerpo").innerHTML = ""
+            console.log(i);
+            pintar()
+        }
+        function limpiar() {
+            document.getElementById("nombre").value = "";
+            document.getElementById("apellido").value = "";
+            document.getElementById("edad").value = "";
+            document.getElementById("telefono").value = "";
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #b683f8 0%, #ffffff 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        label {
+            margin-right: 10px;
+        }
+
+        button {
+            border: 1px solid rgb(248, 189, 25);
+            background-color: lightblue(225, 229, 235);
+            margin-right: 5px;
+            padding: 5px;
+            border-radius: 5px;
+
+        }
+
+        table {
+            width: 80%;
+            border-collapse: separate;
+            border-spacing: 0px;
+        }
+
+        th,
+        tr,
+        td {
+            border: 1px solid rgb(248, 189, 25);
+            text-align: center;
+            padding: 10px;
+        }
+
+        div {
+            display: flex;
+            justify-content: center;
+        }
+
+
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: left;
+        }
+
+        h6 {
+            color: red;
+        }
+
+        h5 {
+            color: chartreuse;
+        }
+
+        #ini {
+            background-color: orangered;
+            font-size: 30px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            color: white;
+            border: 3px black solid;
+            position: absolute;
+            top: 50px;
+            left: 40px;
+        }
+    </style>
+</body>
+
+</html>

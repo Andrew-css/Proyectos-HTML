@@ -1,0 +1,164 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.contenedor-total {
+  display: grid;
+  grid-template-columns: 15% 5% 65% 15%;
+  min-height: 100vh;
+}
+
+.borde1,
+.borde2 {
+  background-color: rgb(230, 230, 230);
+}
+
+.bordeizq {
+  background-color: rgb(0, 184, 169);
+}
+
+.Primera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.cuadrod {
+  background-color: rgb(0, 184, 169);
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.cuadrod img {
+  max-width: 150px;
+  height: auto;
+}
+
+.TextoFact h1 {
+  color: rgb(0, 184, 169);
+  font-size: 3rem;
+}
+
+.con-texto {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.Texto-Datos h2 {
+  color: rgb(0, 184, 169);
+}
+
+.Texto-Metodos h2 {
+  color: rgb(0, 184, 169);
+  margin-bottom: 10px;
+}
+
+.tabla-wrapper {
+  overflow-x: auto;
+  margin: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+thead {
+  background-color: rgb(0, 184, 169);
+  color: white;
+}
+
+td, th {
+  padding: 10px;
+  text-align: center;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.Texto-undertable {
+  text-align: right;
+  margin: 20px;
+}
+
+.Texto-abajo {
+  padding: 20px;
+}
+
+.thanks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.thanks h1 {
+  color: rgb(0, 184, 169);
+  font-size: 3rem;
+}
+
+.Texto-Direccion {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1rem;
+}
+
+button {
+  background-color: orangered;
+  font-size: 1rem;
+  border-radius: 5px;
+  border: 3px solid black;
+  color: white;
+  height: 40px;
+  width: 100px;
+  margin: 20px;
+}
+
+/* 📱 RESPONSIVE DESIGN */
+@media (max-width: 1221px) {
+  .contenedor-total {
+    grid-template-columns: 0% 0% 100% 0%;
+  }
+
+  .TextoFact h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .Texto-undertable {
+    text-align: center;
+    margin: 20px auto;
+  }
+
+  .thanks {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .thanks h1 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .cuadrod img {
+    max-width: 100px;
+  }
+
+  .TextoFact h1 {
+    font-size: 1.8rem;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+}

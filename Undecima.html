@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pets&Health</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="nav">
+        <a href="index.html" class="nav-btn">
+            <button id="ini">Regresar</button>
+        </a>
+
+        <h1 id="t1">🏥❤️‍🩹🐕‍🦺 Pets&Health</h1>
+
+        <img src="./imágenes/mesa-removebg-preview.png" alt="Mesa de veterinario" id="mesa">
+    </div>
+    <div id="containertotal">
+        <div class="hero-section">
+            <div class="textoarriba">
+                <h2 id="t2">Encuentra y reserva los mejores cuidados para tu mascota</h2>
+                <h3 id="t3">Una plataforma pensada para facilitarle la vida a tu mascota</h3>
+            </div>
+            <div class="imagen-derecha">
+                <img src="Imágenes/F-removebg-preview.png" alt="Mascota feliz">
+            </div>
+        </div>
+
+        <div id="textoc">
+            <h4 id="t5">¿Desea agendar una cita nueva?</h4>
+            <a href="crearcita.html">
+                <button id="BT">Agendar Cita</button>
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+</body>
+
+<script>
+    var mascotas = [
+        {
+            perro: "./Imágenes/dog.jpg",
+            gato: "./Imágenes/cat.jpg",
+            conejo: "./Imágenes/rabbit.jpg",
+            loro: "./Imágenes/parrot.jpg",
+            vaca: "./Imágenes/cow.jpg",
+        }
+    ];
+
+    var encabezadoCreado = false; // Variable para controlar si el encabezado ya ha sido creado
+    let validacion = false;
+    let citaModificadaIndex = null;
+
+    function validar() {
+        validacion = true;
+        let hora = document.getElementById("hora").value;
+        let Hmi = new Date();
+        Hmi.setHours(6, 0, 0); // Establece la hora mínima a las 6 am
+
+        let Hma = new Date();
+        Hma.setHours(18, 0, 0); // Establece la hora máxima a las 6 pm
+
+        let Hsel = new Date();
+        let fecha = new Date(document.getElementById("fecha").value.trim());
+
+        let FA = new Date();
+
+
+        let DS = fecha.getDay();
+
+
+        let DA = new Date().getDay();
+        Hsel.setHours(parseInt(hora.split(":")[0]), parseInt(hora.split(":")[1]), 0);
+        if (document.getElementById("nombremascota").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite un nombre";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "80px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+            });
+            validacion = false;
+        } else if (document.getElementById("propietario").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite el propietario";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "160px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+            });
+            validacion = false;
+        } else if (document.getElementById("telefono").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite número de teléfono";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "240px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+            });
+            validacion = false;
+        } else if (document.getElementById("telefono").value.trim().length !== 10) {
+            setTimeout(function () {
+                valid.innerHTML = "El número de teléfono debe tener exactamente 10 caracteres";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "240px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+            });
+            validacion = false;
+        } else if (document.getElementById("fecha").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite la fecha";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "320px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+                validacion = false;
+            });
+        } else if (new Date(fecha) <= FA) {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor seleccione una fecha mayor a la actual";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "320px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500);
+            });
+            validacion = false;
+        } else if (DS === 5 || DS === 6 || DS === FA) {
+            setTimeout(function () {
+                valid.innerHTML = "Sábados y domingos no hay servicio";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "320px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500);
+            });
+            validacion = false;
+        } else if (document.getElementById("hora").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite la hora";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "400px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+                validacion = false;
+            });
+        } else if (Hsel < Hmi || Hsel > Hma) {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor seleccione una hora válida";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "400px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500);
+            });
+            validacion = false;
+        } else if (document.getElementById("tipo").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor seleccione el animal";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "200px";
+                valid.style.position = "Absolute";
+                valid.style.top = "480px";
+                valid.style.left = "-15px";
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+                validacion = false;
+            });
+        } else if (document.getElementById("sin").value.trim() === "") {
+            setTimeout(function () {
+                valid.innerHTML = "Por favor digite los sintomas";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "500px";
+                valid.style.position = "Absolute";
+                valid.style.top = "650px";
+
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                }, 2500)
+                validacion = false;
+            });
+        } else {
+            setTimeout(function () {
+                valid.innerHTML = "Cita creada con éxito (Por favor presione ´Cerrar´)";
+                valid.style.fontSize = "20px";
+                valid.style.textAlign = "center";
+                valid.style.padding = "20px";
+                valid.style.color = "Red";
+                valid.style.width = "800px";
+                valid.style.position = "Absolute";
+                valid.style.top = "650px";
+                valid.style.left = "-150px"
+                valid.style.color = "Green"
+                setTimeout(function () {
+                    valid.innerHTML = "";
+                    valid.style = "";
+                    limpiar()
+                }, 3300);
+            });
+        }
+        return validacion;
+    }
+
+    function crear() {
+        if (validar()) {
+            var cardsContainer = document.getElementById("cards-container");
+
+            if (!encabezadoCreado) {
+                var encabezado = document.createElement("h2");
+                encabezado.innerHTML = "Citas Pendientes";
+                encabezado.style.display = "flex";
+                encabezado.style.textAlign = "center";
+                encabezado.style.justifyContent = "center";
+                encabezado.style.fontWeight = "bold";
+                texto.appendChild(encabezado);
+
+                encabezadoCreado = true;
+            }
+
+            var nombreMascota = document.getElementById("nombremascota").value;
+            var propietario = document.getElementById("propietario").value;
+            var telefono = document.getElementById("telefono").value;
+            var fecha = document.getElementById("fecha").value;
+            var hora = document.getElementById("hora").value;
+            var tipoSeleccionado = document.getElementById("tipo").value;
+            var sintomas = document.getElementById("sin").value;
+
+            if (citaModificadaIndex !== null) {
+                // se actualizan los datos en la lista de una cita existente
+                var tarjetaModificada = cardsContainer.children[citaModificadaIndex];
+
+                var nombreElement = tarjetaModificada.querySelector("h2");
+                var propietarioElement = tarjetaModificada.querySelector("p:nth-child(3)");
+                var telefonoElement = tarjetaModificada.querySelector("p:nth-child(4)");
+                var fechaElement = tarjetaModificada.querySelector("p:nth-child(5)");
+                var horaElement = tarjetaModificada.querySelector("p:nth-child(6)");
+                var tipoElement = tarjetaModificada.querySelector("p:nth-child(7)");
+                var sintomasElement = tarjetaModificada.querySelector("p:nth-child(8)");
+
+                nombreElement.textContent = nombreMascota;
+                propietarioElement.innerHTML = "<strong>Propietario:</strong> " + propietario;
+                telefonoElement.innerHTML = "<strong>Teléfono:</strong> " + telefono;
+                fechaElement.innerHTML = "<strong>Fecha:</strong> " + fecha;
+                horaElement.innerHTML = "<strong>Hora:</strong> " + hora;
+                tipoElement.innerHTML = "<strong>Animal:</strong> " + tipoSeleccionado;
+                sintomasElement.innerHTML = "<strong>Síntomas:</strong> " + sintomas;
+
+                // reinicia el valor de citaModificadaIndex
+                citaModificadaIndex = null;
+            } else {
+
+                var mascota = mascotas[0];
+
+                var card = document.createElement("div");
+                card.className = "card";
+                if (tipoSeleccionado == "Perro") {
+                    var imagen = document.createElement("img");
+                    imagen.src = mascota.perro;
+                } else if (tipoSeleccionado == "Gato") {
+                    var imagen = document.createElement("img");
+                    imagen.src = mascota.gato;
+                } else if (tipoSeleccionado == "Conejo") {
+                    var imagen = document.createElement("img");
+                    imagen.src = mascota.conejo;
+                } else if (tipoSeleccionado == "Loro") {
+                    var imagen = document.createElement("img");
+                    imagen.src = mascota.loro;
+                } else if (tipoSeleccionado == "Vaca") {
+                    var imagen = document.createElement("img");
+                    imagen.src = mascota.vaca;
+                }
+                var nombre = document.createElement("h2");
+                nombre.textContent = nombreMascota;
+
+                var propietarioElement = document.createElement("p");
+                propietarioElement.innerHTML = "<strong>Propietario:</strong> " + propietario;
+
+                var telefonoElement = document.createElement("p");
+                telefonoElement.innerHTML = "<strong>Teléfono:</strong> " + telefono;
+
+                var fechaElement = document.createElement("p");
+                fechaElement.innerHTML = "<strong>Fecha:</strong> " + fecha;
+
+                var horaElement = document.createElement("p");
+                horaElement.innerHTML = "<strong>Hora:</strong> " + hora;
+
+                var tipoElement = document.createElement("p");
+                tipoElement.innerHTML = "<strong>Animal:</strong> " + tipoSeleccionado;
+
+                var sintomasElement = document.createElement("p");
+                sintomasElement.innerHTML = "<strong>Síntomas:</strong> " + sintomas;
+
+                var modificar = document.createElement("button");
+                modificar.innerHTML = "Modificar";
+                modificar.id = "BT1";
+                modificar.setAttribute("data-bs-toggle", "modal");
+                modificar.setAttribute("data-bs-target", "#exampleModal");
+                modificar.addEventListener("click", function (event) {
+                    editarCita(event);
+                });
+
+                var eliminar = document.createElement("button");
+                eliminar.innerHTML = "Eliminar Cita";
+                eliminar.id = "BT2";
+                eliminar.setAttribute("data-bs-toggle", "modal");
+                eliminar.setAttribute("data-bs-target", "#confirmModal");
+                eliminar.addEventListener("click", function (event) {
+                    confirmarEliminacion(event);
+                });
+
+                card.appendChild(imagen);
+                card.appendChild(nombre);
+                card.appendChild(propietarioElement);
+                card.appendChild(telefonoElement);
+                card.appendChild(fechaElement);
+                card.appendChild(horaElement);
+                card.appendChild(tipoElement);
+                card.appendChild(sintomasElement);
+                card.appendChild(modificar);
+                card.appendChild(eliminar);
+                cardsContainer.appendChild(card);
+
+                card.id = "cita-" + cardsContainer.childElementCount; // Asignar un id único a la tarjeta
+
+            }
+        }
+    }
+
+    function limpiar() {
+        document.getElementById("nombremascota").value = "";
+        document.getElementById("propietario").value = "";
+        document.getElementById("telefono").value = "";
+        document.getElementById("fecha").value = "";
+        document.getElementById("hora").value = "";
+        document.getElementById("tipo").value = "";
+        document.getElementById("sin").value = "";
+    }
+    function editarCita(event) {
+        var tarjeta = event.target.closest(".card");
+
+        var nombreMascota = tarjeta.querySelector("h2").textContent;
+        var propietario = tarjeta.querySelector("p:nth-child(3)").textContent.replace("Propietario: ", "");
+        var telefono = tarjeta.querySelector("p:nth-child(4)").textContent.replace("Teléfono: ", "");
+        var fecha = tarjeta.querySelector("p:nth-child(5)").textContent.replace("Fecha: ", "");
+        var hora = tarjeta.querySelector("p:nth-child(6)").textContent.replace("Hora: ", "");
+        var animal = tarjeta.querySelector("p:nth-child(7)").textContent.replace("Animal: ", "");
+        var sintomas = tarjeta.querySelector("p:nth-child(8)").textContent.replace("Síntomas: ", "");
+
+
+        document.getElementById("nombremascota").value = nombreMascota;
+        document.getElementById("propietario").value = propietario;
+        document.getElementById("telefono").value = telefono;
+        document.getElementById("fecha").value = fecha;
+        document.getElementById("hora").value = hora;
+        document.getElementById("tipo").value = animal;
+        document.getElementById("sin").value = sintomas;
+
+        citaModificadaIndex = Array.from(tarjeta.parentNode.children).indexOf(tarjeta);
+    }
+
+    function confirmarEliminacion(event) {
+        var tarjeta = event.target.closest(".card");
+        var idTarjeta = tarjeta.id;
+        eliminarCita(idTarjeta);
+    }
+
+
+    function eliminarTodasLasTarjetas() {
+        var cardsContainer = document.getElementById("cards-container");
+        cardsContainer.innerHTML = ""; // Elimina todo el contenido dentro del elemento con el id cards-container
+
+        //Eliminar encabezado "Citas Pendientes"
+        var encabezado = document.getElementById("texto").querySelector("h2");
+        if (encabezado) {
+            encabezado.remove();
+        }
+
+        // Establece la variable encabezadoCreado en false para que el encabezado se cree nuevamente cuando se agrega una nueva cita
+        encabezadoCreado = false;
+    }
+    function eliminarCita(idTarjeta) {
+        var tarjeta = document.getElementById(idTarjeta);
+        if (tarjeta) {
+            tarjeta.remove();
+        }
+
+        var cardsContainer = document.getElementById("cards-container");
+        if (cardsContainer.childElementCount === 0) {
+            eliminarTodasLasTarjetas();
+        }
+    }
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+    crossorigin="anonymous"></script>
+
+</html>
+
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        font-family: Arial, sans-serif;
+
+    }
+
+    .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        position: relative;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Botón de regresar */
+    #ini {
+        background-color: orangered;
+        font-size: 16px;
+        padding: 8px 16px;
+        border-radius: 5px;
+        border: 2px solid black;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    #ini:hover {
+        background-color: #e67e22;
+    }
+
+    /* Título en el nav */
+    #t1 {
+        color: #2c3e50;
+        font-size: 1.8rem;
+        margin: 0;
+        text-align: center;
+        flex: 1;
+        min-width: 200px;
+    }
+
+    /* Imagen en el nav */
+    #mesa {
+        height: 50px;
+        width: auto;
+        max-width: 100px;
+        object-fit: contain;
+    }
+
+    #containertotal {
+        background-color: rgb(138, 187, 229);
+        padding: 20px;
+    }
+
+    /* Contenedor principal del contenido */
+    .hero-section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px 0;
+    }
+
+    .textoarriba {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .imagen-derecha {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        justify-content: center;
+        background-color: white;
+        border-radius: 30px;
+    }
+
+    .imagen-derecha img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 30px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    #t2 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+        color: #2c3e50;
+        font-weight: bolder;
+    }
+
+    #t3 {
+        font-size: 1.4rem;
+        color: #34495e;
+        font-weight: bolder;
+    }
+
+    #textoc {
+        background-color: white;
+        border-radius: 50px;
+        padding: 15px 30px;
+        text-align: center;
+        max-width: 600px;
+        margin: 40px auto;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    #t5 {
+        margin: 0;
+        font-size: 1.4rem;
+        color: #2c3e50;
+    }
+
+    #BT {
+        margin-top: 12px;
+        padding: 8px 24px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 20px;
+        background-color: #3498db;
+        color: white;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    #BT:hover {
+        background-color: #2980b9;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+
+        .nav {
+            flex-direction: column;
+            text-align: center;
+            padding: 15px;
+            gap: 12px;
+        }
+
+        #t1 {
+            font-size: 1.5rem;
+            order: 2;
+        }
+
+        .nav-btn {
+            order: 1;
+            align-self: flex-start;
+        }
+
+        #mesa {
+            height: 40px;
+            order: 3;
+        }
+
+        #t1 {
+            font-size: 2rem;
+        }
+
+        #t2 {
+            font-size: 1.8rem;
+        }
+
+        #t3 {
+            font-size: 1.2rem;
+        }
+
+        .hero-section {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        #textoc {
+            margin-top: 30px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #t1 {
+            font-size: 1.3rem;
+        }
+
+        #ini {
+            font-size: 14px;
+            padding: 6px 12px;
+        }
+
+        #mesa {
+            height: 35px;
+        }
+    }
+</style>

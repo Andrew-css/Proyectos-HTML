@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citas Veterinaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <h1></h1>
+    <a href="Undecima.html">
+        <button id="BTT">Volver</button>
+    </a>
+
+    <h1 id="t1">🏥❤️🐕‍🦺Pets&Healthh</h1>
+    <img src="./imágenes/mesa-removebg-preview.png" alt="" id="mesa">
+    <div id="containertotal">
+
+        <div id="textoc">
+            <h4 id="t5">Agende su cita ➡️</h4>
+            <div>
+                <button onclick="" style="margin: 20px 0px;" data-bs-toggle="modal" data-bs-target="#exampleModal"
+                    id="BT">Nueva cita</button>
+            </div>
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Nueva cita</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body" style="text-align: center;">
+                            <h1 id="valid"></h1>
+                            <h2>Datos del paciente</h2>
+                            <h3 class="t">Nombre Mascota</h3>
+                            <input type="text" id="nombremascota">
+                            <h3 class="t">Propietario</h3>
+                            <input type="text" id="propietario">
+                            <h3 class="t">Teléfono</h3>
+                            <input type="number" id="telefono">
+                            <h3 class="t">Fecha</h3>
+                            <input type="date" id="fecha">
+                            <h3 class="t">Hora</h3>
+                            <input type="time" id="hora">
+                            <h3 class="t">Animal</h3>
+                            <select id="tipo">
+                                <option value=""></option>
+                                <option value="Perro">Perro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Conejo">Conejo</option>
+                                <option value="Loro">Loro</option>
+                                <option value="Vaca">Vaca</option>
+                            </select>
+                            <h3 class="t">Sintomas</h3>
+                            <textarea name="" id="sin" cols="30" rows="10"></textarea>
+                            <h3 class="t">Estado</h3>
+                            <select class="form-select" aria-label="Default select example" id="estado">
+                                <option value="creado">Cita Creada</option>
+                                <option value="Terminado">Cita Terminada</option>
+                                <option value="Cancelado">Cita cancelada</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                id="CerrarBtn">❌</button>
+                            <button onclick="crear()" type="button" class="btn btn-primary"
+                                id="crearCitaBtn">📋</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="texto"></div>
+    <select class="form-select" aria-label="Default select example" id="Estados" onchange="filtrarPorEstado()">
+        <option value="todas">Todas las citas</option>
+        <option value="Creado">Citas Creadas</option>
+        <option value="Terminado">Citas Terminadas</option>
+        <option value="Cancelado">Citas Canceladas</option>
+    </select>
+    <div id="cards-container"></div>
+</head>
+
+<body>
+    <script>
+        var mascotas = [
+            {
+                perro: "./Imágenes/dog.jpg",
+                gato: "./Imágenes/cat.jpg",
+                conejo: "./Imágenes/rabbit.jpg",
+                loro: "./Imágenes/parrot.jpg",
+                vaca: "./Imágenes/cow.jpg",
+            }
+        ];
+
+        var encabezadoCreado = false; // Variable para controlar si el encabezado ya ha sido creado
+        var cajas = false;
+        let validacion = false;
+        let citaModificadaIndex = null;
+
+        function validar() {
+            validacion = true;
+            let hora = document.getElementById("hora").value;
+            let Hmi = new Date();
+            Hmi.setHours(6, 0, 0); // Establece la hora mínima a las 6 am
+
+            let Hma = new Date();
+            Hma.setHours(18, 0, 0); // Establece la hora máxima a las 6 pm
+
+            let Hsel = new Date();
+            let fecha = new Date(document.getElementById("fecha").value.trim());
+
+            let FA = new Date();
+
+
+            let DS = fecha.getDay();
+
+
+            let DA = new Date().getDay();
+            Hsel.setHours(parseInt(hora.split(":")[0]), parseInt(hora.split(":")[1]), 0);
+            if (document.getElementById("nombremascota").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite un nombre";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "80px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                });
+                validacion = false;
+            } else if (document.getElementById("propietario").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite el propietario";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "160px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                });
+                validacion = false;
+            } else if (document.getElementById("telefono").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite número de teléfono";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "240px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                });
+                validacion = false;
+            } else if (document.getElementById("telefono").value.trim().length !== 10) {
+                setTimeout(function () {
+                    valid.innerHTML = "El número de teléfono debe tener exactamente 10 caracteres";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "240px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                });
+                validacion = false;
+            } else if (document.getElementById("fecha").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite la fecha";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "320px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                    validacion = false;
+                });
+            } else if (new Date(fecha) <= FA) {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor seleccione una fecha mayor a la actual";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "320px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500);
+                });
+                validacion = false;
+            } else if (DS === 5 || DS === 6 || DS === FA) {
+                setTimeout(function () {
+                    valid.innerHTML = "Sábados y domingos no hay servicio";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "320px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500);
+                });
+                validacion = false;
+            } else if (document.getElementById("hora").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite la hora";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "400px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                    validacion = false;
+                });
+            } else if (Hsel < Hmi || Hsel > Hma) {
+                setTimeout(function () {
+                    valid.innerHTML = "Horarios de atención de 6 AM a 6 PM";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "400px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500);
+                });
+                validacion = false;
+            } else if (document.getElementById("tipo").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor seleccione el animal";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "200px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "480px";
+                    valid.style.left = "-15px";
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                    validacion = false;
+                });
+            } else if (document.getElementById("sin").value.trim() === "") {
+                setTimeout(function () {
+                    valid.innerHTML = "Por favor digite los sintomas";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "500px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "650px";
+
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                    }, 2500)
+                    validacion = false;
+                });
+            } else {
+                setTimeout(function () {
+                    valid.innerHTML = "Cita creada con éxito (Por favor presione ´Cerrar´)";
+                    valid.style.fontSize = "20px";
+                    valid.style.textAlign = "center";
+                    valid.style.padding = "20px";
+                    valid.style.color = "Red";
+                    valid.style.width = "800px";
+                    valid.style.position = "Absolute";
+                    valid.style.top = "795px";
+                    valid.style.left = "-150px"
+                    valid.style.color = "Green"
+                    setTimeout(function () {
+                        valid.innerHTML = "";
+                        valid.style = "";
+                        limpiar()
+                    }, 3300);
+                });
+            }
+            return validacion;
+        }
+
+        function crear() {
+            if (validar()) {
+                var cardsContainer = document.getElementById("cards-container");
+
+                var nombreMascota = document.getElementById("nombremascota").value;
+                var propietario = document.getElementById("propietario").value;
+                var telefono = document.getElementById("telefono").value;
+                var fecha = document.getElementById("fecha").value;
+                var hora = document.getElementById("hora").value;
+                var tipoSeleccionado = document.getElementById("tipo").value;
+                var sintomas = document.getElementById("sin").value;
+                var nuevoestado = document.getElementById("estado").value;
+
+                if (citaModificadaIndex !== null) {
+                    // se actualizan los datos en la lista de una cita existente
+                    var tarjetaModificada = cardsContainer.children[citaModificadaIndex];
+
+                    var nombreElement = tarjetaModificada.querySelector("h2");
+                    var propietarioElement = tarjetaModificada.querySelector("p:nth-child(3)");
+                    var telefonoElement = tarjetaModificada.querySelector("p:nth-child(4)");
+                    var fechaElement = tarjetaModificada.querySelector("p:nth-child(5)");
+                    var horaElement = tarjetaModificada.querySelector("p:nth-child(6)");
+                    var tipoElement = tarjetaModificada.querySelector("p:nth-child(7)");
+                    var sintomasElement = tarjetaModificada.querySelector("p:nth-child(8)");
+                    var estadoElement = tarjetaModificada.querySelector("p:nth-child(9)");
+
+                    propietarioElement.innerHTML = "<strong>Propietario:</strong> " + propietario;
+                    telefonoElement.innerHTML = "<strong>Teléfono:</strong> " + telefono;
+                    fechaElement.innerHTML = "<strong>Fecha:</strong> " + fecha;
+                    horaElement.innerHTML = "<strong>Hora:</strong> " + hora;
+                    tipoElement.innerHTML = "<strong>Animal:</strong> " + tipoSeleccionado;
+                    sintomasElement.innerHTML = "<strong>Síntomas:</strong> " + sintomas;
+                    estadoElement.innerHTML = "<strong>Estado Cita:</strong> " + document.querySelector("#estado option:checked").text;
+                    // reinicia el valor de citaModificadaIndex
+                    citaModificadaIndex = null;
+                } else {
+
+                    var mascota = mascotas[0];
+
+                    var card = document.createElement("div");
+                    card.className = "card";
+                    if (tipoSeleccionado == "Perro") {
+                        var imagen = document.createElement("img");
+                        imagen.src = mascota.perro;
+                    } else if (tipoSeleccionado == "Gato") {
+                        var imagen = document.createElement("img");
+                        imagen.src = mascota.gato;
+                    } else if (tipoSeleccionado == "Conejo") {
+                        var imagen = document.createElement("img");
+                        imagen.src = mascota.conejo;
+                    } else if (tipoSeleccionado == "Loro") {
+                        var imagen = document.createElement("img");
+                        imagen.src = mascota.loro;
+                    } else if (tipoSeleccionado == "Vaca") {
+                        var imagen = document.createElement("img");
+                        imagen.src = mascota.vaca;
+                    }
+                    var nombre = document.createElement("h2");
+                    nombre.textContent = nombreMascota;
+
+                    var propietarioElement = document.createElement("p");
+                    propietarioElement.innerHTML = "<strong>Propietario:</strong> " + propietario;
+
+                    var telefonoElement = document.createElement("p");
+                    telefonoElement.innerHTML = "<strong>Teléfono:</strong> " + telefono;
+
+                    var fechaElement = document.createElement("p");
+                    fechaElement.innerHTML = "<strong>Fecha:</strong> " + fecha;
+
+                    var horaElement = document.createElement("p");
+                    horaElement.innerHTML = "<strong>Hora:</strong> " + hora;
+
+                    var tipoElement = document.createElement("p");
+                    tipoElement.innerHTML = "<strong>Animal:</strong> " + tipoSeleccionado;
+
+                    var sintomasElement = document.createElement("p");
+                    sintomasElement.innerHTML = "<strong>Síntomas:</strong> " + sintomas;
+
+                    var estadoElement = document.createElement("p"); // Crear un nuevo elemento para el estado
+                    estadoElement.classList.add("card-text"); // Agregar la clase "card-text" para darle estilo
+                    estadoElement.classList.add("estado-text"); // Agregar la clase "estado-text" para identificar el elemento de estado
+                    estadoElement.id = "TEXT"
+                    estadoElement.innerHTML = "<strong>Estado Cita:</strong> " + document.querySelector("#estado option:checked").text; // Agregar el texto de estado
+
+
+                    var modificar = document.createElement("button");
+                    modificar.innerHTML = "Modificar";
+                    modificar.id = "BT1";
+                    modificar.setAttribute("data-bs-toggle", "modal");
+                    modificar.setAttribute("data-bs-target", "#exampleModal");
+                    modificar.setAttribute("data-index", cardsContainer.childElementCount - 1);
+                    modificar.addEventListener("click", function (event) {
+                        editarCita(event);
+                        
+                    });
+
+                    var eliminar = document.createElement("button");
+                    eliminar.innerHTML = "Eliminar Cita";
+                    eliminar.id = "BT2";
+                    eliminar.setAttribute("data-bs-toggle", "modal");
+                    eliminar.setAttribute("data-bs-target", "#confirmModal");
+                    eliminar.addEventListener("click", function (event) {
+                        confirmarEliminacion(event);
+                    });
+
+                    card.appendChild(imagen);
+                    card.appendChild(nombre);
+                    card.appendChild(propietarioElement);
+                    card.appendChild(telefonoElement);
+                    card.appendChild(fechaElement);
+                    card.appendChild(horaElement);
+                    card.appendChild(tipoElement);
+                    card.appendChild(sintomasElement);
+                    card.appendChild(estadoElement);
+                    card.appendChild(modificar);
+                    card.appendChild(eliminar);
+                    cardsContainer.appendChild(card);
+
+                    card.id = "cita-" + cardsContainer.childElementCount; // Asignar un id único a la tarjeta
+
+                }
+                var tarjetaModificada = null;
+                var modificarButtons = document.querySelectorAll("button[data-bs-target='#exampleModal']");
+                modificarButtons.forEach((button) => {
+                    if (button.getAttribute("data-index") === citaModificadaIndex) {
+                        tarjetaModificada = button.closest(".card");
+                    }
+                });
+
+                if (tarjetaModificada) {
+                    // Actualiza los valores en los elementos de la tarjeta con los datos ingresados en el formulario de la modal
+                    var nombreElement = tarjetaModificada.querySelector("h2");
+                    var propietarioElement = tarjetaModificada.querySelector("p:nth-child(3)");
+                    var telefonoElement = tarjetaModificada.querySelector("p:nth-child(4)");
+                    var fechaElement = tarjetaModificada.querySelector("p:nth-child(5)");
+                    var horaElement = tarjetaModificada.querySelector("p:nth-child(6)");
+                    var tipoElement = tarjetaModificada.querySelector("p:nth-child(7)");
+                    var sintomasElement = tarjetaModificada.querySelector("p:nth-child(8)");
+                    var estadoElement = tarjetaModificada.querySelector(".estado-text");
+
+                    nombreElement.textContent = "Nombre Mascota: " + document.getElementById("nombremascota").value;
+                    propietarioElement.textContent = "Propietario: " + document.getElementById("propietario").value;
+                    telefonoElement.textContent = "Teléfono: " + document.getElementById("telefono").value;
+                    fechaElement.textContent = "Fecha: " + document.getElementById("fecha").value;
+                    horaElement.textContent = "Hora: " + document.getElementById("hora").value;
+                    tipoElement.textContent = "Animal: " + document.getElementById("tipo").value;
+                    sintomasElement.textContent = "Síntomas: " + document.getElementById("sin").value;
+                    estadoElement.textContent = "Estado Cita: " + document.querySelector("#estado option:checked").text;
+                }
+            }
+        }
+
+        function limpiar() {
+            document.getElementById("nombremascota").value = "";
+            document.getElementById("propietario").value = "";
+            document.getElementById("telefono").value = "";
+            document.getElementById("fecha").value = "";
+            document.getElementById("hora").value = "";
+            document.getElementById("tipo").value = "";
+            document.getElementById("sin").value = "";
+            document.getElementById("estado").value = "0";
+
+        }
+
+        function editarCita(event) {
+            var tarjeta = event.target.closest(".card");
+            var index = event.target.getAttribute("data-index");
+
+            var mascota = mascotas[0];
+            var nombreMascota = tarjeta.querySelector("h2").textContent;
+            var propietario = tarjeta.querySelector("p:nth-child(3)").textContent.replace("Propietario: ", "");
+            var telefono = tarjeta.querySelector("p:nth-child(4)").textContent.replace("Teléfono: ", "");
+            var fecha = tarjeta.querySelector("p:nth-child(5)").textContent.replace("Fecha: ", "");
+            var hora = tarjeta.querySelector("p:nth-child(6)").textContent.replace("Hora: ", "");
+            var animal = tarjeta.querySelector("p:nth-child(7)").textContent.replace("Animal: ", "");
+            var sintomas = tarjeta.querySelector("p:nth-child(8)").textContent.replace("Síntomas: ", "");
+
+            document.getElementById("nombremascota").value = nombreMascota;
+            document.getElementById("propietario").value = propietario;
+            document.getElementById("telefono").value = telefono;
+            document.getElementById("fecha").value = fecha;
+            document.getElementById("hora").value = hora;
+            document.getElementById("tipo").value = animal;
+            document.getElementById("sin").value = sintomas;
+            document.getElementById("estado").value = tarjeta.querySelector(".estado-text").textContent.split(": ")[1];
+
+            // Actualizar el índice de la mascota modificada
+            citaModificadaIndex = index;
+        }
+
+
+
+
+        function confirmarEliminacion(event) {
+            var tarjeta = event.target.closest(".card");
+            var idTarjeta = tarjeta.id;
+            eliminarCita(idTarjeta);
+        }
+
+
+        function eliminarTodasLasTarjetas() {
+            var cardsContainer = document.getElementById("cards-container");
+            cardsContainer.innerHTML = ""; // Elimina todo el contenido dentro del elemento con el id cards-container
+
+
+            // Establece la variable encabezadoCreado en false para que el encabezado se cree nuevamente cuando se agrega una nueva cita
+            encabezadoCreado = false;
+        }
+        function eliminarCita(idTarjeta) {
+            var tarjeta = document.getElementById(idTarjeta);
+            if (tarjeta) {
+                tarjeta.remove();
+            }
+
+            var cardsContainer = document.getElementById("cards-container");
+            if (cardsContainer.childElementCount === 0) {
+                eliminarTodasLasTarjetas();
+            }
+        }
+
+        function mostrarTodasLasTarjetas() {
+            const cartas = document.querySelectorAll(".card");
+            cartas.forEach((carta) => {
+                carta.style.display = "block"; // Mostrar todas las tarjetas
+            });
+        }
+
+        function filtrarPorEstado() {
+            const estadoSeleccionado = document.getElementById("Estados").value;
+            if (estadoSeleccionado === "todas") {
+                mostrarTodasLasTarjetas(); // Mostrar todas las tarjetas si el filtro es "todos"
+                return;
+            }
+
+            const cartas = document.querySelectorAll(".card");
+            cartas.forEach((carta) => {
+                const estadoTexto = carta.querySelector(".estado-text").textContent.split(": ")[1];
+                if (estadoTexto === estadoSeleccionado) {
+                    carta.style.display = "block"; // Mostrar las tarjetas que cumplan con el estado seleccionado
+                } else {
+                    carta.style.display = "none"; // Ocultar las tarjetas que no cumplan con el estado seleccionado
+                }
+            });
+        }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
+
+
+<style>
+    #containertotal {
+        background-color: rgb(138, 187, 229);
+        height: 150px;
+
+    }
+
+    #mesa {
+        position: absolute;
+        width: 300px;
+        left: 600px;
+        top: -0px;
+    }
+
+    .modal-content {
+        background-image: url(/imagenes/gatofondo.jpeg);
+        background-repeat: no-repeat;
+        background-size: 1400px;
+    }
+
+    #CerrarBtn {
+        width: 120px;
+        padding: 3px;
+        font-size: 30px;
+        background-color: black;
+    }
+
+    #crearCitaBtn {
+        width: 120px;
+        padding: 3px;
+        font-size: 30px;
+    }
+
+    #textoarriba {
+        display: grid;
+    }
+
+    #t1 {
+        color: rgb(56, 143, 155);
+        margin-left: 100px;
+        padding: 10px;
+    }
+
+    #t2 {
+        width: 700px;
+        position: relative;
+        left: 100px;
+        top: 150px;
+        font-size: 50px;
+    }
+
+    #t3 {
+        width: 800px;
+        position: relative;
+        left: 100px;
+        top: 200px;
+        font-size: 40px;
+    }
+
+    #t5 {
+        position: relative;
+        left: 170px;
+        top: 25px;
+    }
+
+    #BT {
+        position: relative;
+        left: 175px;
+        border-radius: 20px;
+        padding: 6px;
+        font-weight: bolder;
+    }
+
+    #BTT {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        border-radius: 20px;
+        padding: 6px;
+        font-weight: bolder;
+    }
+
+    #BT:hover {
+        background-color: rgb(183, 247, 64);
+    }
+
+    #BTT:hover {
+        background-color: rgb(138, 187, 229);
+    }
+
+    #img1 {
+        width: 1100px;
+        height: 700px;
+        position: absolute;
+        left: 800px;
+        top: -50px;
+
+    }
+
+    #textoc {
+        display: flex;
+        position: relative;
+        top: 30px;
+        left: 600px;
+        width: 600px;
+        background-color: white;
+        border-radius: 50px;
+        text-align: center;
+    }
+
+    input,
+    select {
+        width: 150px;
+    }
+
+    .t {
+        margin: 10px 0px;
+        color: rgb(56, 117, 155)
+    }
+
+    #sin {
+        width: 450px;
+        height: 125px;
+        padding: 15px;
+    }
+
+    .card {
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 10px;
+        margin: 10px;
+        width: 300px;
+    }
+
+    .card img {
+        width: 100%;
+        height: 150px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    #cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    #exampleModal {
+        background-image: url(./imágenes/descarga.jpeg);
+    }
+
+    #BT1 {
+        background-color: rgba(24, 173, 24, 0.582);
+        font-weight: bolder;
+        width: 120px;
+        border-radius: 5px;
+    }
+
+    #BT2 {
+        background-color: red;
+        font-weight: bolder;
+        width: 120px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+    #Estados{
+        width: 200px;
+        margin-left: 700px;
+        margin-top: 20px;
+    }
+</style>
